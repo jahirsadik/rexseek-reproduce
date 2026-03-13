@@ -1,0 +1,39 @@
+# -----------------------------
+# Python Cache and Build Files
+# -----------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+build/
+dist/
+.eggs/
+
+# -----------------------------
+# C/C++ / CUDA Compiled Objects
+# -----------------------------
+*.o
+
+# -----------------------------
+# Project-Specific Exclusions
+# -----------------------------
+weights/
+demos/GroundingDINO/weights/
+*.pth
+*.safetensors
+
+# Ignore generated outputs from demos
+demos/outputs/
+
+# -----------------------------
+# OS Generated Files 
+# -----------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db

@@ -1,0 +1,60 @@
+version: "3.8"
+
+# RexSeek + GroundingDINO — docker compose
+#
+# Usage:
+#   # Build once:
+#   docker compose build
+#
+#   # Run on a video:
+#   docker compose run --rm rexseek \
+#     python demos/rexseek_video.py \
+#       --video /data/myvideo.mp4 \
+#       --output /output/result.mp4 \
+#       --referring "person wearing a red jacket"
+#
+#   # Run static image:
+#   docker compose run --rm rexseek \
+#     python demos/rexseek_grounding_dino_spacy.py \
+#       --image /data/myimage.jpg \
+#       --output /output/result.jpg \
+#       --referring "person on the phone"
+
+services:
+  rexseek:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: rexseek:latest
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+      - CUDA_VISIBLE_DEVICES=0
+    volumes:
+      # ── Weights: mount from host so you don't re-download on every machine
+      # Change left side to wherever your weights are on the host
+      - ./weights:/workspace/RexSeek/weights
+
+      # ── Input data (videos, images)
+      - ./data:/data
+
+      # ── Output results
+      - ./outputs:/output
+
+      # ── HuggingFace cache (avoids re-downloading CLIP etc.)
+      - huggingface_cache:/root/.cache/huggingface
+
+    working_dir: /workspace/RexSeek
+    stdin_open: true
+    tty: true
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+volumes:
+  huggingface_cache:

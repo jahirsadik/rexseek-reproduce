@@ -1,0 +1,61 @@
+# =========================
+# Existing Custom Ignores
+# =========================
+IDEA-Research/
+demos/GroundingDINO/
+demos/segment-anything/
+
+# =========================
+# Python Compiled Files
+# =========================
+__pycache__/
+*.py[cod]
+*.class
+
+# =========================
+# Model Weights & Checkpoints
+# =========================
+weights/
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.bin
+*.h5
+*.msgpack
+
+# =========================
+# Build & Packaging Artifacts
+# =========================
+build/
+dist/
+*.egg-info/
+.eggs/
+*.egg
+*.so
+*.o
+*.cu
+*.cpp
+*.h
+*.cuh
+
+# =========================
+# Project Outputs & Logs
+# =========================
+outputs/
+*.log
+
+# =========================
+# OS & IDE Files
+# =========================
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# =========================
+# Virtual Environments (Optional but recommended)
+# =========================
+venv/
+env/
+.env/
